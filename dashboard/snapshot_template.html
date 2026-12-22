@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crane snapshot</title>
+<style>/*__CSS__*/</style>
+<style>
+  .seg button.seg-label { border: 0; background: none; font: inherit; font-size: 12.5px; }
+  .seg .seg-label.active { background: #0b0b0b; color: #fff; font-weight: 600; }
+  .snap-meta {
+    font-size: 12px; color: #52514e; background: #fcfcfb;
+    border: 1px solid rgba(11,11,11,0.10); border-radius: 8px;
+    padding: 7px 12px; margin-bottom: 14px;
+  }
+  .snap-dates {
+    display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+    border: 1px solid rgba(11,11,11,0.15); border-radius: 8px; background: #fff;
+  }
+  .snap-dates.active { border-color: #0b0b0b; box-shadow: 0 0 0 1px #0b0b0b; }
+  .snap-dates input { border: 0; font: inherit; font-size: 12.5px; background: none; color: inherit; }
+  .snap-dates .muted { color: #8a8984; }
+  .date-clear { border: 0; background: none; cursor: pointer; font-size: 13px; color: #52514e; padding: 2px 4px; }
+  @media (max-width: 700px) {
+    .page { padding: 16px; }
+    .header { align-items: flex-start; }
+    .seg { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <div>
+      <div class="eyebrow">CRANE VISION GUIDANCE · SNAPSHOT</div>
+      <h1>Crane Automation Performance</h1>
+      <div id="subtitle" class="subtitle"></div>
+    </div>
+    <div id="nav" class="seg nav"></div>
+  </div>
+  <div id="snap-meta" class="snap-meta"></div>
+
+  <div class="controls controls-row">
+    <div id="period-seg" class="seg"></div>
+    <div id="date-box" class="snap-dates" title="Pick a start and end date (the same day twice for one day). Picking dates replaces the preset; ✕ goes back.">
+      <input type="date" id="d-from" aria-label="From date">
+      <span class="muted">–</span>
+      <input type="date" id="d-to" aria-label="To date">
+      <button type="button" id="d-clear" class="date-clear" aria-label="Clear dates">✕</button>
+    </div>
+    <div id="gran-seg" class="seg"></div>
+  </div>
+  <div id="s-note" class="muted-note"></div>
+  <div id="s-verdict"></div>
+  <div id="s-kpis" class="kpi-row"></div>
+  <h2>Software versions</h2>
+  <div id="s-versions"></div>
+  <h2>Cranes</h2>
+  <div id="s-cranes"></div>
+  <h2>Faults</h2>
+  <div id="s-faults"></div>
+  <h2>Trend</h2>
+  <div id="s-trend"></div>
+  <h2 id="s-summary-title"></h2>
+  <div id="s-summary"></div>
+  <h2 id="s-daily-title"></h2>
+  <div id="s-daily"></div>
+  <details id="more-box" class="problems-details more-details">
+    <summary class="section-summary"><span>More detail — upgrade comparisons, failed jobs, other charts</span></summary>
+    <div class="more-body">
+      <h3>Upgrades — same crane, before vs after</h3>
+      <div id="s-decision"></div>
+      <details class="problems-details">
+        <summary class="section-summary"><span>Failed jobs in this period</span><span id="s-failed-n" class="summary-count"></span></summary>
+        <div id="s-failed"></div>
+      </details>
+      <h3>Other things to look at</h3>
+      <div id="s-recs" class="action-grid"></div>
+      <h3>Charts</h3>
+      <div id="s-charts" class="charts-body"></div>
+    </div>
+  </details>
+  <div id="s-foot" class="footnote"></div>
+</div>
+<script>/*__PLOTLY__*/</script>
+<script>/*__DATA__*/</script>
+<script>/*__CALC__*/</script>
+<script>/*__UI__*/</script>
+</body>
+</html>

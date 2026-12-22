@@ -1,0 +1,27 @@
+# Data never belongs in this repository: logs, recordings, bundles, reports, databases
+/cranes/
+/sync/
+/problem_recordings/
+/dashboard/data/
+*.log
+*.duckdb
+*.parquet
+*.xlsx
+*.csv
+*.zip
+*.tar.gz
+crane_snapshot_*.html
+
+# Local config and secrets
+.env
+.env.*
+*.ppk
+*.pem
+*.key
+.claude/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

@@ -1,0 +1,8 @@
+{
+  "_comment": "Example KPI targets - edit freely, the dashboard reloads this file on every refresh. success is a minimum (%), the rest are maximums.",
+  "success": 92,
+  "landing": 45,
+  "cycle": 75,
+  "first": 70,
+  "moves": 2
+}
